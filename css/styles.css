@@ -13,8 +13,22 @@
     --aqua-green-rgba: rgba(36, 75, 52, 0.35);
 
     /* Font variables */
-    --primary-font: 'Roboto', sans-serif;
-    --heading-font: 'Montserrat', sans-serif;
+    --primary-font: "Segoe UI", Arial, sans-serif;
+    --heading-font: "Trebuchet MS", "Segoe UI", sans-serif;
+    --font-size-base: 1rem;
+    --font-size-navigation: 1.6rem;
+    --font-size-home-subtext: 1.4rem;
+    --font-size-reading-large: 1.5rem;
+    --font-size-reading: 1.3rem;
+    --font-size-reading-small: 1.2rem;
+    --font-size-song-feature: 1.7rem;
+    --font-size-section-heading: 2rem;
+    --font-size-mobile-base: 1rem;
+    --font-size-mobile-gigs: 1rem;
+    --banner-height: 9rem;
+    --banner-height-mobile: 4.5rem;
+    --home-logo-width: 40rem;
+    --home-logo-width-mobile: 80vw;
 }
 
 /* styles.css */
@@ -32,10 +46,11 @@ body::before {
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: var(--primary-font);
+    font-size: var(--font-size-base);
     margin: 0;
     padding: 0;
-    background-image: url('../images/jess-hand.jpg');
+    background-image: url('../images/jess-hand-optimized.jpg');
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
@@ -62,26 +77,25 @@ body {
 .banner-logo-container {
     display: flex;
     align-items: center;
+    min-width: 0;
     gap: 0.5rem;
 }
 
 .banner-logo {
+    display: block;
     height: 6rem;
-    flex: 0 0 auto;
+    width: auto;
 }
 
 .banner-name {
-    font-family: "Whisper", cursive;
-    font-weight: 100;
-    font-style: normal;
-
-    margin: 0;
-    font-size: 3rem;
-    text-align: left;
+    display: block;
+    width: 18rem;
+    max-width: 34vw;
+    height: auto;
 }
 
 .banner-navigation {
-    font-size: 1.6rem;
+    font-size: var(--font-size-navigation);
     font-weight: 100;
     position: absolute;
     left: 50%;
@@ -133,7 +147,7 @@ body {
 }
 
 main {
-    margin-top: 9rem; /*1.5 + 6 + 1.5 -> space for header*/
+    margin-top: var(--banner-height);
     padding: 0px;
 }
 
@@ -166,17 +180,16 @@ section {
 }
 
 .home-name {
-    text-align: center;
-    font-family: "Whisper", cursive;
-    font-weight: 100;
-    font-size: 6vw;
-    margin: 0;
-    color: var(--text-band);
+    display: block;
+    width: min(var(--home-logo-width), 46vw);
+    max-width: 46rem;
+    height: auto;
+    margin: 0 auto;
 }
 
 .home-subtext {
-    font-family: 'Roboto', sans-serif;
-    font-size: 1.4rem;
+    font-family: var(--primary-font);
+    font-size: var(--font-size-home-subtext);
     margin-top: 1rem;
     color: var(--text-band);
 }
@@ -232,12 +245,12 @@ section {
 }
 
 .about-text p:nth-of-type(1) {
-    font-size: 1.5rem;
+    font-size: var(--font-size-reading-large);
     margin-bottom: 1.5rem;
 }
 
 .about-text p:nth-of-type(2) {
-    font-size: 1.3rem;
+    font-size: var(--font-size-reading);
     line-height: 1.6rem;
 }
 
@@ -322,12 +335,12 @@ section {
 } */
 
 .song-text p:nth-of-type(1) {
-    font-size: 1.7rem;
+    font-size: var(--font-size-song-feature);
     margin-bottom: 1.5rem;
 }
 
 .song-text p:nth-of-type(2) {
-    font-size: 1.2rem;
+    font-size: var(--font-size-reading-small);
     line-height: 1.6;
 }
 
@@ -345,7 +358,7 @@ section {
 .gigs-table{
     width: 100%;
     font-weight: 100;
-    font-size: 1.3rem;
+    font-size: var(--font-size-reading);
 }
 
 .gigs-table table {
@@ -388,7 +401,7 @@ section {
     color: var(--text-band);
     padding: 1.5rem 7rem;
     font-weight: 100;
-    font-size: 1.3rem;
+    font-size: var(--font-size-reading);
     text-align: center;
 }
 
@@ -411,7 +424,8 @@ section {
 
 h2 {
     color: var(--text-band);
-    font-size: 2rem;
+    font-family: var(--heading-font);
+    font-size: var(--font-size-section-heading);
     font-weight: 100;
 }
 
@@ -456,7 +470,7 @@ footer a {
     }
 
     .home-name {
-        font-size: 10vw;
+        width: var(--home-logo-width-mobile);
     }
 
     .home-logo img {
@@ -475,7 +489,7 @@ footer a {
     }
 
     .about-text {
-        text-align: center;
+        text-align: left;
         padding-right: 0;
     }
 
@@ -488,7 +502,7 @@ footer a {
     }
 
     .song-text {
-        text-align: center;
+        text-align: left;
         padding-left: 0;
     }
 
@@ -509,6 +523,10 @@ footer a {
 
 /* Mobile Only */
 @media (max-aspect-ratio: 1/1), ((hover: none) and (pointer:coarse)) {
+    body {
+        font-size: var(--font-size-mobile-base);
+    }
+
     body::before { /*perhaps move this to a lower max-width*/
         background-image: none;
         background-color: var(--primary-band);
@@ -516,16 +534,20 @@ footer a {
     }
 
 
-    .banner-name {
-        display: none;
-    }
-
     .banner {
         padding: 0.75rem 0.75rem;
     }
 
     .banner-logo {
         height: 3rem;
+    }
+
+    .banner-name {
+        display: none;
+    }
+
+    main {
+        margin-top: var(--banner-height-mobile);
     }
 
     .banner-social-media img {
@@ -552,7 +574,7 @@ footer a {
 
     #gigs {
         padding: 1.5rem 1rem;
-        font-size: 1rem;
+        font-size: var(--font-size-mobile-gigs);
     }
 
     #contact {

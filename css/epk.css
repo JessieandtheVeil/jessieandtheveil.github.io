@@ -13,8 +13,17 @@
     --aqua-green-rgba: rgba(36, 75, 52, 0.35);
 
     /* Font variables */
-    --primary-font: 'Roboto', sans-serif;
-    --heading-font: 'Montserrat', sans-serif;
+    --primary-font: "Segoe UI", Arial, sans-serif;
+    --heading-font: "Trebuchet MS", "Segoe UI", sans-serif;
+    --font-size-base: 1rem;
+    --font-size-navigation: 1.6rem;
+    --font-size-h1: 3rem;
+    --font-size-section-heading: 2rem;
+    --font-size-reading: 1.5rem;
+    --font-size-review: 1.9rem;
+    --font-size-mobile-base: 1rem;
+    --banner-height: 9rem;
+    --banner-height-mobile: 4.5rem;
 }
 
 /* styles.css */
@@ -32,10 +41,11 @@ body::before {
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: var(--primary-font);
+    font-size: var(--font-size-base);
     margin: 0;
     padding: 0;
-    background-image: url('../images/jess-hand.jpg');
+    background-image: url('../images/jess-hand-optimized.jpg');
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
@@ -61,26 +71,25 @@ body {
 .banner-logo-container {
     display: flex;
     align-items: center;
+    min-width: 0;
     gap: 0.5rem;
 }
 
 .banner-logo {
+    display: block;
     height: 6rem;
-    flex: 0 0 auto;
+    width: auto;
 }
 
 .banner-name {
-    font-family: "Whisper", cursive;
-    font-weight: 100;
-    font-style: normal;
-
-    margin: 0;
-    font-size: 3rem;
-    text-align: left;
+    display: block;
+    width: 18rem;
+    max-width: 34vw;
+    height: auto;
 }
 
 .banner-navigation {
-    font-size: 1.6rem;
+    font-size: var(--font-size-navigation);
     font-weight: 100;
     position: absolute;
     left: 50%;
@@ -132,7 +141,7 @@ body {
 }
 
 main {
-    margin-top: 9.25rem; /*1.5 + 6 + 1.5 -> space for header*/
+    margin-top: var(--banner-height);
     padding: 0px;
 }
 
@@ -149,13 +158,15 @@ section {
 
 h1 {
     color: var(--text-band);
-    font-size: 3rem;
+    font-family: var(--heading-font);
+    font-size: var(--font-size-h1);
     font-weight: 100;
 }
 
 h2 {
     color: var(--text-band);
-    font-size: 2rem;
+    font-family: var(--heading-font);
+    font-size: var(--font-size-section-heading);
     font-weight: 100;
 }
 
@@ -176,12 +187,12 @@ h2 {
 .english-bio, .irish-bio {
     flex: 1;
     text-align: left;
-    font-size: 1.5rem;
+    font-size: var(--font-size-reading);
     font-weight: 100;
 }
 
 .newspaper-review {
-    font-size: 1.9rem;
+    font-size: var(--font-size-review);
     font-style: italic;
     margin-bottom: 2rem;
     color: var(--text-band);
@@ -197,7 +208,7 @@ h2 {
 }
 
 .epk-press-images {
-    font-size: 1.5rem;
+    font-size: var(--font-size-reading);
 }
 
 .epk-images {
@@ -267,6 +278,9 @@ footer a {
 
 /* Mobile Only */
 @media (max-aspect-ratio: 1/1), ((hover: none) and (pointer:coarse)) {
+    body {
+        font-size: var(--font-size-mobile-base);
+    }
 
     body::before { /*perhaps move this to a lower max-width*/
         background-image: none;
@@ -275,12 +289,8 @@ footer a {
     }
 
     main {
-        margin-top: 4.5rem;
+        margin-top: var(--banner-height-mobile);
         padding: 0px;
-    }
-
-    .banner-name {
-        display: none;
     }
 
     .banner {
@@ -289,6 +299,10 @@ footer a {
 
     .banner-logo {
         height: 3rem;
+    }
+
+    .banner-name {
+        display: none;
     }
 
     .banner-social-media img {
